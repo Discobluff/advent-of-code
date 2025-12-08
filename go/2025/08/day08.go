@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"math"
 	"os"
+	"sort"
 	"strings"
 	"time"
 )
@@ -45,6 +46,16 @@ func findMinDistance(distances [][]float64, treated [][]bool)(int,int){
 	return line,column
 }
 
+func argSort(distances []float64)[]int{
+	indices := make([]int, len(distances))
+	for i := range distances {
+		indices[i] = i
+	}
+	sort.Slice(indices, func(i, j int) bool {
+		return distances[indices[i]] < distances[indices[j]]
+	})
+	return indices
+}
 
 func part1(input string) int {
 	var lines = strings.Split(strings.TrimSuffix(input, "\n"), "\n")
@@ -98,47 +109,48 @@ func part1(input string) int {
 	return greatest[0]*greatest[1]*greatest[2]
 }
 
+func getIndex(i,j,n int)int{
+	return i*n+j
+}
+
+func getIndexes(k,n int)(int,int){
+	return k/n,k%n
+}
+
 func part2(input string) int {
 	var lines = strings.Split(strings.TrimSuffix(input, "\n"), "\n")
 	var boxes = parseLines(lines)
-	var distances [][]float64 = make([][]float64, len(boxes))
+	var distances []float64 = make([]float64, len(boxes)*len(boxes))
 	for i,box1 := range boxes{
-		distances[i] = make([]float64, len(boxes))
 		for j,box2 := range boxes{
-			distances[i][j] = distance(box1, box2)
+			distances[getIndex(i, j, len(boxes))] = distance(box1, box2)
 		}
 	}
-	var treated [][]bool = make([][]bool, len(boxes))
-	for i:=range boxes{
-		treated[i] = make([]bool, len(boxes))
-		treated[i][i] = true
-	}
-
+	var indexSorted = argSort(distances)
+	var index int = len(boxes)
 	var network []int = make([]int, len(boxes))
 	for i := range boxes{
 		network[i] = i
 	}
 	
 	for {
-		var line,column = findMinDistance(distances, treated)
-		treated[line][column] = true
-		treated[column][line] = true
+		var line,column = getIndexes(indexSorted[index], len(boxes))
 		var oldValue = network[column]
+		var count int
 		for k, valK := range network{
+			if valK == network[line]{
+				count++
+			}
 			if valK == oldValue{
+				count++
 				network[k] = network[line]
 			}
 		}
-		var allSame = true
-		for _,val := range network{
-			if val != network[0]{
-				allSame = false
-				break
-			}
-		}
+		var allSame = count==len(boxes)
 		if allSame{
 			return boxes[line].x * boxes[column].x
 		}
+		index++
 	}
 }
 
