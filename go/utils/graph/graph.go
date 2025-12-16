@@ -147,25 +147,3 @@ func CliqueMaximum[T comparable](graph Graph[T]) Set[T] {
 	bronKerbosch(neighbors, clique, candidates, excluded, &res)
 	return res
 }
-
-func isConnected(g GraphMatrix, v1, v2 int) bool {
-	return g[v1][v2]
-}
-func intersect(g GraphMatrix, vertices []int, v int) []int {
-	var result []int
-	for _, u := range vertices {
-		if isConnected(g, v, u) {
-			result = append(result, u)
-		}
-	}
-	return result
-}
-
-func remove(slice []int, value int) []int {
-	for i, v := range slice {
-		if v == value {
-			return append(slice[:i], slice[i+1:]...)
-		}
-	}
-	return slice
-}
