@@ -38,3 +38,6 @@ createDay
 #C files
 *.o
 main
+
+#Haskell files
+dist-newstyle
