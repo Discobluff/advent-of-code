@@ -31,3 +31,11 @@ jobs:
         working-directory: go
         run: go test ./...
 
+      - name: Run tests
+        run: go test -json -count=1 ./... > ../report.json
+        working-directory: go
+        continue-on-error: true
+      
+      - name: Generate report
+        run: cat ../report.json | go run ./scripts/readme
+

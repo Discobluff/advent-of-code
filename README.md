@@ -32,3 +32,8 @@ Mostly written in Go
 
 
 Days with 🧪 are provided with a test file.
+
+---
+<img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Go_Logo_Aqua.svg/250px-Go_Logo_Aqua.svg.png" alt="Logo" width="200"/>
+<!-- AOC_GO:START -->
+<!-- AOC_GO:END -->
