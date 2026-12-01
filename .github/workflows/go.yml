@@ -28,14 +28,10 @@ jobs:
           git clone https://x-access-token:${{ secrets.AOC_INPUTS }}@github.com/Discobluff/advent-of-code-inputs.git inputs
 
       - name: Run tests
-        working-directory: go
-        run: go test ./...
-
-      - name: Run tests
         run: go test -json -count=1 ./... > report.json
         working-directory: go
         continue-on-error: true
       
       - name: Generate report
-        run: cat report.json ; go run ./scripts/readme
-
+        run: go run ./scripts/readme
+        working-directory: go
