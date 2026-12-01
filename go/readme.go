@@ -34,12 +34,13 @@ var (
 )
 
 func main() {
+	prefix := flag.String("prefix", "./go", "préfixe des liens dans le README")
 	root := flag.String("root", "go", "dossier contenant les années en Go")
 	report := flag.String("json", "report.json", "sortie de go test -json")
 	readme := flag.String("readme", "README.md", "fichier README à mettre à jour")
 	flag.Parse()
 
-	links, err := scanYears(*root)
+	links, err := scanYears(*root, *prefix)
 	if err != nil {
 		fatal(err)
 	}
@@ -59,7 +60,7 @@ func fatal(err error) {
 	os.Exit(1)
 }
 
-func scanYears(root string) (map[int]map[int]string, error) {
+func scanYears(root, prefix string) (map[int]map[int]string, error) {
 	years, err := os.ReadDir(root)
 	if err != nil {
 		return nil, err
@@ -85,10 +86,12 @@ func scanYears(root string) (map[int]map[int]string, error) {
 			if _, err := os.Stat(file); err == nil {
 				link = file
 			}
+			// chemin relatif à root, puis préfixé
+			rel, _ := filepath.Rel(root, link)
 			if out[year] == nil {
 				out[year] = map[int]string{}
 			}
-			out[year][day] = "./" + filepath.ToSlash(link)
+			out[year][day] = prefix + "/" + filepath.ToSlash(rel)
 		}
 	}
 	return out, nil
