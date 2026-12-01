@@ -33,5 +33,5 @@ jobs:
         continue-on-error: true
       
       - name: Generate report
-        run: go run ./scripts/readme
+        run: go run ./scripts/readme.go
         working-directory: go
