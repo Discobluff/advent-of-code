@@ -34,6 +34,10 @@ jobs:
         working-directory: go
         continue-on-error: true
       
+      - name: Print report
+        run: cat report.json
+        working-directory: go
+        
       - name: Generate report
         run: go run ./readme.go -root . -readme ../README.md
         working-directory: go

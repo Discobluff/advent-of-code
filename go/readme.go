@@ -18,6 +18,7 @@ const (
 	endMarker   = "<!-- AOC_GO:END -->"
 	iconPass    = "✅"
 	iconFail    = "❌"
+	iconUnknown = "❓"
 )
 
 type event struct {
@@ -167,14 +168,14 @@ func buildTable(links map[int]map[int]string, status map[key]string) string {
 				b.WriteString(" |")
 				continue
 			}
-			cell := fmt.Sprintf("[Go](%s)", link)
+			icon := iconUnknown
 			switch status[key{y, day}] {
 			case "pass":
-				cell += " " + iconPass
+				icon = iconPass
 			case "fail":
-				cell += " " + iconFail
+				icon = iconFail
 			}
-			fmt.Fprintf(&b, " %s |", cell)
+			fmt.Fprintf(&b, " [%s](%s) |", icon, link)
 		}
 		b.WriteString("\n")
 	}
@@ -194,7 +195,7 @@ func updateReadme(path, table string) error {
 		return fmt.Errorf("marqueurs %s / %s introuvables dans %s", startMarker, endMarker, path)
 	}
 
-	updated := content[:s+len(startMarker)] + "\n" + table + content[e:]
+	updated := content[:s+len(startMarker)] + "\n\n" + table + "\n" + content[e:]
 	if updated == content {
 		return nil
 	}

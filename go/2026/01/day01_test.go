@@ -14,7 +14,7 @@ func getInput(path string) []string {
 
 func TestPart1Input(t *testing.T) {
 	result := part1(getInput("../../../inputs/2026/01/input.txt"))
-	expected := 118738980
+	expected := 118738981
 	if result != expected {
 		t.Errorf("Result is incorrect, got: %d, want: %d.", result, expected)
 	}
