@@ -35,3 +35,8 @@ jobs:
       - name: Generate report
         run: go run ./readme.go -root . -readme ../README.md
         working-directory: go
+
+      - name: Debug
+        run: |
+          git status --short
+          git diff --stat
