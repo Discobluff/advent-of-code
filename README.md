@@ -39,7 +39,7 @@ Days with 🧪 are provided with a test file.
 
 |        | 2022 | 2023 | 2024 | 2025 | 2026 |
 |--------|:----:|:----:|:----:|:----:|:----:|
-| **01** | [✅](./go/2022/01/day01.go) | [❓](./go/2023/01/day01.go) | [✅](./go/2024/01/day01.go) | [✅](./go/2025/01/day01.go) | [❌](./go/2026/01/day01.go) |
+| **01** | [✅](./go/2022/01/day01.go) | [❓](./go/2023/01/day01.go) | [✅](./go/2024/01/day01.go) | [✅](./go/2025/01/day01.go) | [✅](./go/2026/01/day01.go) |
 | **02** | [✅](./go/2022/02/day02.go) | [❓](./go/2023/02/day02.go) | [✅](./go/2024/02/day02.go) | [✅](./go/2025/02/day02.go) | |
 | **03** | [✅](./go/2022/03/day03.go) | [❓](./go/2023/03/day03.go) | [❓](./go/2024/03/day03.go) | [✅](./go/2025/03/day03.go) | |
 | **04** | [✅](./go/2022/04/day04.go) | [❓](./go/2023/04/day04.go) | [❓](./go/2024/04/day04.go) | [✅](./go/2025/04/day04.go) | |
@@ -65,3 +65,7 @@ Days with 🧪 are provided with a test file.
 | **24** | | | [❓](./go/2024/24/day24.go) | | |
 
 <!-- AOC_GO:END -->
+*✅ means that the test is correct*
+*❌ means that the test is incorrect*
+*❓ means that no test file was provided*
+*The symbols ✅, ❌ and ❓ are clickable and redirect to the solution of the problem*
