@@ -3,13 +3,12 @@ package main
 import (
 	_ "embed"
 	"os"
-	"strings"
 	"testing"
 )
 
-func getInput(path string) []string {
+func getInput(path string) string {
 	data, _ := os.ReadFile(path)
-	return strings.TrimSuffix(string(data), "\n")
+	return string(data)
 }
 
 func TestPart1Input(t *testing.T) {
