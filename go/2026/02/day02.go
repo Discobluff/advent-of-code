@@ -3,6 +3,7 @@ package main
 import (
 	_ "embed"
 	"fmt"
+	"os"
 	"time"
 )
 
@@ -10,10 +11,6 @@ type result struct {
 	part1 int
 	part2 int
 }
-
-//go:embed input.txt
-var input string
-
 
 const pattern = "roygbv"
 const reversePattern = "rvbgyo"
@@ -60,8 +57,9 @@ func part2(line string) int {
 }
 
 func main() {
+	input, _ := os.ReadFile("input.txt")
 	start:= time.Now()
-	fmt.Println(part1(input))
-	fmt.Println(part2(input))
+	fmt.Println(part1(string(input)))
+	fmt.Println(part2(string(input)))
 	fmt.Println(time.Since(start))
 }
