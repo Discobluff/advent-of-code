@@ -1,65 +1,66 @@
 package main
 
 import (
-	_ "embed"
 	"fmt"
 	"os"
 	"time"
 )
 
-type result struct {
-	part1 int
-	part2 int
-}
+const n = 6 
+var idx [256]int8
+var dist [n][n]int
+var reverseOrder = [n]int{0, 5, 4, 3, 2, 1}
 
-const pattern = "roygbv"
-const reversePattern = "rvbgyo"
-var positions = map[rune]int{'r': 0, 'o': 1, 'y': 2, 'g': 3, 'b': 4, 'v': 5}
-
-func calculateDistance(start int, end int, len int) int {
-	if end > start {
-		return end - start
+func init() {
+	for i := range idx {
+		idx[i] = -1
 	}
-	return len + end - start
-}
-
-func part1(line string) int {
-	start := 0
-	distance := 0
-	for _,next := range line {
-		newPosition, ok := positions[next]
-		if ok {
-			distance += calculateDistance(start, newPosition, len(pattern))
-			start = newPosition
-		}
+	for i, c := range []byte("roygbv") {
+		idx[c] = int8(i)
 	}
-	return distance
-}
-
-func part2(line string) int {
-	occ := make(map[rune]int)
-	for _,val := range line {
-		occ[val]++
-	}
-	position := 0
-	res := 0
-	for _,val := range reversePattern {
-		occu, ok := occ[val]
-		if ok {
-			res += calculateDistance(position, positions[val], len(pattern))
-			position = positions[val]
-			if occu > 1 {
-				res += (occu-1) * calculateDistance(position, positions[val], len(pattern))
+	for a := 0; a < n; a++ {
+		for b := 0; b < n; b++ {
+			if b > a {
+				dist[a][b] = b - a
+			} else {
+				dist[a][b] = n + b - a
 			}
 		}
 	}
-	return res
+}
+
+func solve(input []byte) (int, int) {
+	var counts [n]int
+	part1, prev := 0, 0
+
+	for _, c := range input {
+		p := idx[c]
+		if p < 0 {
+			continue
+		}
+		part1 += dist[prev][p]
+		prev = int(p)
+		counts[p]++
+	}
+
+	part2, pos := 0, 0
+	for _, p := range reverseOrder {
+		if counts[p] > 0 {
+			part2 += dist[pos][p] + (counts[p]-1)*n
+			pos = p
+		}
+	}
+	return part1, part2
 }
 
 func main() {
 	input, _ := os.ReadFile("input.txt")
-	start:= time.Now()
-	fmt.Println(part1(string(input)))
-	fmt.Println(part2(string(input)))
-	fmt.Println(time.Since(start))
+	fmt.Println("--2026 day 02 solution--")
+	start := time.Now()
+	p1, p2 := solve(input)
+	elapsed := time.Since(start)
+
+	fmt.Println(p1)
+	fmt.Println(p2)
+	fmt.Println(elapsed)
 }
