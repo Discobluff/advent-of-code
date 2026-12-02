@@ -66,6 +66,9 @@ Days with 🧪 are provided with a test file.
 
 <!-- AOC_GO:END -->
 *✅ means that the test is correct*
+
 *❌ means that the test is incorrect*
+
 *❓ means that no test file was provided*
+
 *The symbols ✅, ❌ and ❓ are clickable and redirect to the solution of the problem*
