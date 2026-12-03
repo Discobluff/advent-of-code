@@ -6,13 +6,13 @@ import (
 	"testing"
 )
 
-func getInput(path string) string {
+func getInput(path string) []byte {
 	data, _ := os.ReadFile(path)
-	return string(data)
+	return data
 }
 
 func TestPart1Input(t *testing.T) {
-	result := part1(getInput("../../../inputs/2026/02/input.txt"))
+	result,_ := solve(getInput("../../../inputs/2026/02/input.txt"))
 	expected := 3798
 	if result != expected {
 		t.Errorf("Result is incorrect, got: %d, want: %d.", result, expected)
@@ -20,7 +20,7 @@ func TestPart1Input(t *testing.T) {
 }
 
 func TestPart2Input(t *testing.T) {
-	result := part2(getInput("../../../inputs/2026/02/input.txt"))
+	_, result := solve(getInput("../../../inputs/2026/02/input.txt"))
 	expected := 6313
 	if result != expected {
 		t.Errorf("Result is incorrect, got: %d, want: %d.", result, expected)
