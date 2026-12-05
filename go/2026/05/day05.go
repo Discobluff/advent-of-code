@@ -37,20 +37,20 @@ func applyButton(v int, button string) int {
 }
 
 func part1(buttons []string) int {
-	reached := map[int]struct{}{0: {}}
-	todo := map[int]struct{}{0: {}}
+	reached := map[int]bool{0: true}
+	todo := map[int]bool{0: true}
 
 	for range 3 {
-		next := map[int]struct{}{}
+		next := map[int]bool{}
 		for v := range todo {
 			for _, b := range buttons {
-				next[applyButton(v, b)] = struct{}{}
+				next[applyButton(v, b)] = true
 			}
 		}
 		for v := range next {
-			reached[v] = struct{}{}
+			reached[v] = true
 		}
-		todo = map[int]struct{}{}
+		todo = next
 	}
 
 	sum := 0
@@ -61,7 +61,7 @@ func part1(buttons []string) int {
 }
 
 func part2(buttons []string) int {
-	reached := make([]bool, 10000)
+	reached := map[int]bool{0: true}
 	todo := map[int]bool{0: true}
 
 	for len(todo) != 0{
@@ -69,12 +69,10 @@ func part2(buttons []string) int {
 		for v := range todo {
 			for _, b := range buttons {
 				nextValue := applyButton(v, b)
-				if nextValue <= 9999 {
-					ok1 := reached[nextValue]
-					_, ok2 := todo[nextValue]
-					if !ok1 && !ok2 {
-						next[nextValue] = true
-					}
+				_, ok1 := reached[nextValue]
+				_, ok2 := todo[nextValue]
+				if nextValue <= 9999 && !ok1 && !ok2 {
+					next[nextValue] = true
 				}
 			}
 		}
@@ -85,10 +83,8 @@ func part2(buttons []string) int {
 	}
 
 	sum := 0
-	for _,v := range reached {
-		if v {
-			sum += 1
-		}
+	for v := range reached {
+		sum += v
 	}
 	return sum
 }
