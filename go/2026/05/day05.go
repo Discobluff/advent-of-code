@@ -61,7 +61,7 @@ func part1(buttons []string) int {
 }
 
 func part2(buttons []string) int {
-	reached := map[int]bool{0: true}
+	reached := make([]bool, 10000)
 	todo := map[int]bool{0: true}
 
 	for len(todo) != 0{
@@ -69,10 +69,12 @@ func part2(buttons []string) int {
 		for v := range todo {
 			for _, b := range buttons {
 				nextValue := applyButton(v, b)
-				_, ok1 := reached[nextValue]
-				_, ok2 := todo[nextValue]
-				if nextValue <= 9999 && !ok1 && !ok2 {
-					next[nextValue] = true
+				if nextValue <= 9999 {
+					ok1 := reached[nextValue]
+					_, ok2 := todo[nextValue]
+					if !ok1 && !ok2 {
+						next[nextValue] = true
+					}
 				}
 			}
 		}
@@ -83,8 +85,10 @@ func part2(buttons []string) int {
 	}
 
 	sum := 0
-	for v := range reached {
-		sum += v
+	for _,v := range reached {
+		if v {
+			sum += 1
+		}
 	}
 	return sum
 }
